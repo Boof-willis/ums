@@ -1,0 +1,469 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import servicesData from '../../data/services.json';
+
+export function getStaticPaths() {
+  return servicesData.services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+
+interface ServiceContent {
+  metaDescription: string;
+  intro: string;
+  sections: { heading: string; body: string }[];
+  faqs: { question: string; answer: string }[];
+  relatedSlugs: string[];
+}
+
+const contentMap: Record<string, ServiceContent> = {
+  'residential-moving': {
+    metaDescription: "Local home moving in Orem and Utah County. Trained permanent crews for apartments, houses, and condos. Free walkthrough and estimate.",
+    intro: "Moving day doesn't have to be the nightmare everyone warns you about. When you hire our residential crew, you're getting the same trained movers from the walkthrough to the final box — people who've navigated Utah's unique housing challenges hundreds of times over.",
+    sections: [
+      {
+        heading: "Every Utah Home Has Its Quirks — We've Seen Them All",
+        body: "The steep driveways on Orem's east bench that turn icy every November. The narrow staircases in Provo's older homes near BYU that barely fit a couch on a good day. The brand-new Lehi developments where HOA rules dictate which hours you can even have a moving truck parked out front. We deal with all of it, every week.\n\nOur residential crews carry extended-reach dollies, stair-climbing equipment, and extra-long furniture pads specifically because Utah homes demand them. If your house has a tricky turn on the basement stairs, we've probably moved a sectional through a tighter one last Tuesday."
+      },
+      {
+        heading: "The Pre-Move Walkthrough: Where Real Estimates Come From",
+        body: "We don't quote over email based on square footage. Every residential move starts with a walkthrough — virtual or in-person — where your crew leader sees the actual furniture, the actual stairways, and the actual parking situation. That's how we give you a number that doesn't change on moving day.\n\nDuring the walkthrough, we'll flag items that need special wrapping (glass tabletops, antique dressers, that 75-inch TV), identify access challenges, and map out the most efficient loading order. By the time moving day arrives, your crew already knows the plan."
+      },
+      {
+        heading: "Furniture, Appliances, and the Fragile Stuff",
+        body: "Every piece of furniture gets padded with clean quilted blankets and secured with shrink wrap before it touches the truck. Mattresses go into sealed bags. Glass and mirrors travel in custom-fit cardboard sleeves. Appliances are disconnected, prepped, and loaded on appliance dollies with locking straps.\n\nYour crew handles disassembly and reassembly as part of the move — bed frames, dining tables, shelving units. Hardware goes into labeled bags taped to the furniture so nothing disappears between addresses. We've reassembled enough IKEA Hemnes dressers to do it blindfolded at this point."
+      }
+    ],
+    faqs: [
+      {
+        question: "How long does a typical residential move take in Utah County?",
+        answer: "A one-bedroom apartment usually takes 2–3 hours. A standard three-bedroom home runs 4–6 hours. Larger homes with basements, multiple levels, or long carry distances from the truck can take a full day. We'll give you a time estimate during your walkthrough based on the actual scope."
+      },
+      {
+        question: "Do I need to empty dresser drawers before moving day?",
+        answer: "For clothing in lightweight dressers, you can leave them. Heavy items like books, tools, or dense folded linens should come out — the extra weight risks splitting drawer joints during transport. Your crew leader will let you know during the walkthrough which pieces can stay loaded and which should be emptied."
+      },
+      {
+        question: "What if something gets damaged during the move?",
+        answer: "Every move includes basic valuation coverage at no extra cost. If you have high-value furniture, electronics, or family heirlooms, we'll walk you through full replacement value protection options during the estimate. Our crews are trained specifically to prevent damage — padding, wrapping, and load-securing are the biggest parts of their training — but if something happens, we make it right."
+      }
+    ],
+    relatedSlugs: ['packing-services', 'furniture-assembly', 'labor-only'],
+  },
+
+  'long-distance-moving': {
+    metaDescription: "Long-distance moves 400+ miles to/from Utah. One dedicated crew, no cargo transfers. Utah to CA, CO, AZ routes. Free estimate.",
+    intro: "Cross-country moves have earned a bad reputation — and for good reason. Most long-distance carriers operate like relay races: your belongings get loaded at point A, transferred to a warehouse, consolidated with another customer's load, and eventually delivered by a crew you've never met. We don't work that way.",
+    sections: [
+      {
+        heading: "One Crew, One Truck, Door to Door",
+        body: "The team that wraps your furniture in Orem is the same team that carries it into your new home in Denver, Phoenix, or Los Angeles. No transfer points. No warehouse stops. No consolidation with a stranger's belongings. Your crew drives your truck the entire distance and sleeps in the cab or a hotel along the route.\n\nThis isn't a logistics gimmick — it's the single biggest factor in preventing damage and loss during long-distance moves. Every time cargo gets handled by a different crew or transferred to a different vehicle, the risk of scratches, breakage, and missing items multiplies. We eliminate that variable entirely."
+      },
+      {
+        heading: "Common Routes We Drive Regularly",
+        body: "Utah to California is our most frequent long-haul — families relocating from the Wasatch Front to the Bay Area, LA, or San Diego for work. Utah to Colorado (Denver, Colorado Springs, Fort Collins) is a close second, especially for tech workers bouncing between the two states' growing corridors.\n\nUtah to Arizona (Phoenix, Scottsdale, Tucson) picks up every fall as snowbirds head south and comes back every spring. We also handle regular runs to Idaho, Nevada, Oregon, Washington, and Texas. For any destination in the lower 48, we'll build a timeline and route plan as part of your estimate."
+      },
+      {
+        heading: "Timeline Expectations and Inventory Tracking",
+        body: "A 400–600 mile move (Utah to Colorado) typically delivers in 1–2 days. Longer moves to the coasts run 3–5 days depending on the route and rest stops. We give you a delivery window during the estimate, and your crew leader stays in phone contact throughout the drive.\n\nBefore loading, we create a numbered inventory of every item that goes on the truck. You get a copy; we keep a copy. At delivery, we check every item off together. It's simple accountability, and it means nothing gets misplaced during a 1,500-mile haul."
+      }
+    ],
+    faqs: [
+      {
+        question: "How much does a long-distance move from Utah cost?",
+        answer: "Long-distance pricing depends on the total weight of your shipment and the distance. A typical two-bedroom apartment from Orem to Denver runs roughly $3,000–$5,000. A full four-bedroom home to Southern California can range $6,000–$12,000. We provide a binding estimate after a walkthrough, so the price you're quoted is the price you pay — no surprise weight adjustments at delivery."
+      },
+      {
+        question: "Will my stuff sit in a warehouse during the move?",
+        answer: "No. Your belongings are loaded onto one truck, and that truck drives directly to your destination. We don't consolidate loads, share trucks, or stop at transfer warehouses. Your crew delivers to your new home on a scheduled date."
+      },
+      {
+        question: "What if I need my delivery held for a few days?",
+        answer: "If your new home isn't ready yet or your closing date shifts, we can hold your loaded truck or arrange short-term secure storage through our partner network. We'll coordinate timing so your crew delivers the moment you're ready."
+      }
+    ],
+    relatedSlugs: ['residential-moving', 'packing-services', 'single-item-moves'],
+  },
+
+  'commercial-moving': {
+    metaDescription: "Office and business relocation in Utah County. Minimal downtime, IT equipment handling, weekend scheduling. Free commercial estimate.",
+    intro: "An office move isn't a bigger version of a home move — it's an entirely different discipline. Downtime costs money. Misplaced files disrupt operations. One mishandled server rack can knock your team offline for days. Our commercial crews are trained specifically for the stakes of business relocation.",
+    sections: [
+      {
+        heading: "Minimize Downtime With a Structured Relocation Plan",
+        body: "Every commercial move starts with a site assessment where we map the current layout, catalog equipment, and build a phased moving plan. The goal is always the same: your employees leave the old office on Friday and sit down at a fully functional new office on Monday.\n\nWe handle cubicle systems (Herman Miller, Steelcase, HON — we've taken them all apart and put them back together), conference room furniture, break room appliances, and the sea of file boxes that every office accumulates. Each department's belongings are color-coded and labeled so nothing crosses lines during the move."
+      },
+      {
+        heading: "IT Equipment and Sensitive Hardware",
+        body: "Servers, network racks, monitors, printers, and desktop setups get handled by crew members trained in electronics transport. We use anti-static wrap, padded crating, and climate-conscious loading positions to protect your hardware.\n\nWe coordinate with your IT team or managed service provider to define the disconnect/reconnect sequence. Our job is to get the physical equipment safely to the new location, positioned and ready for your tech team to plug in and go. We've moved offices in Lehi's tech corridor, the towers downtown in Salt Lake City, and medical practices along University Parkway in Orem."
+      },
+      {
+        heading: "Weekend and After-Hours Scheduling",
+        body: "Most of our commercial moves happen on Saturdays, Sundays, or weekday evenings — specifically so your business doesn't lose operating hours. We schedule around your calendar, not ours. If your lease overlap gives you a two-day window between spaces, we'll have the crew and trucks lined up to execute within that window.\n\nFor larger offices that need a phased approach (department by department over multiple weekends), we'll build a detailed timeline and assign the same crew to every phase so they learn your space and your systems."
+      }
+    ],
+    faqs: [
+      {
+        question: "Can you move our office over a single weekend?",
+        answer: "For offices under 5,000 square feet with standard furniture and equipment, a single-weekend relocation is typical. Larger offices or those with complex IT infrastructure may need a phased approach over two or more weekends. We'll assess your specific situation during the site walkthrough and build a timeline that matches your operational needs."
+      },
+      {
+        question: "Do you handle cubicle and modular furniture systems?",
+        answer: "Yes. Our commercial crews are experienced with all major systems furniture brands — Herman Miller, Steelcase, Knoll, HON, and others. We disassemble each workstation, label every panel, bracket, and connector, and reassemble in the new layout. If you have a new floor plan from your space planner, we'll follow it exactly."
+      },
+      {
+        question: "How do you protect sensitive documents during the move?",
+        answer: "File cabinets are locked or sealed with tamper-evident tape before loading. Boxes of sensitive documents are transported separately from general office contents and delivered directly to your designated secure area. If you need a chain-of-custody log for compliance purposes, we can provide one."
+      }
+    ],
+    relatedSlugs: ['furniture-assembly', 'packing-services', 'delivery-services'],
+  },
+
+  'packing-services': {
+    metaDescription: "Professional packing for your Utah move. Full or partial packing, all materials included. Kitchen, fragile items, and more.",
+    intro: "Packing is the part of moving that people underestimate the most. It takes longer than you think, uses more materials than you'd guess, and the way things are packed directly determines whether they survive the trip. Our packing crews do this every day — your entire kitchen in under an hour, your china collection without a chip.",
+    sections: [
+      {
+        heading: "Full Packing vs. Partial Packing — Your Call",
+        body: "Full packing means we handle everything. You don't touch a box. Our crew arrives the day before your move (or the morning of, for smaller homes) and packs the entire house, room by room. Closets, drawers, shelves, pantry — all of it boxed, wrapped, labeled, and ready to load.\n\nPartial packing is for people who want to handle the easy stuff (clothes, linens, books) and leave the nerve-wracking items to us — the kitchen, the garage, the home office with three monitors and tangled cables. Either way, we bring all the materials. You're not making a midnight run to Home Depot for more bubble wrap."
+      },
+      {
+        heading: "How We Pack a Kitchen (Without Breaking Everything)",
+        body: "Kitchens have more breakable items per square foot than any other room. Our packers use cell-box dividers for glasses and stemware, layered packing paper for plates (never newspaper — the ink transfers), and double-walled boxes for heavy items like cast iron and small appliances.\n\nEvery dish gets individually wrapped. Bowls are nested with paper between each layer. Knives go into blade guards or rolled paper sheaths. Fragile countertop items (stand mixers, coffee makers, blenders) are wrapped in padded material and placed in boxes with crumpled paper fill to prevent shifting. A typical kitchen takes our two-person packing team 45–90 minutes."
+      },
+      {
+        heading: "Materials We Bring and Packing Timelines",
+        body: "We supply everything: standard and wardrobe moving boxes, heavy-duty tape, packing paper, bubble wrap, foam pouches, mattress bags, shrink wrap, and markers. You don't need to buy or source anything.\n\nTimeline by home size: a one-bedroom apartment usually takes 1–2 hours to pack. A three-bedroom house runs 3–5 hours. A large four-to-five-bedroom home with a basement and garage can take a full day or require a two-person team for two half-days. We'll estimate the packing time during your walkthrough so there are no surprises."
+      }
+    ],
+    faqs: [
+      {
+        question: "Do I need to be home while your crew packs?",
+        answer: "You don't need to hover, but we recommend being available — especially at the start so you can point out anything fragile, valuable, or that shouldn't be packed (medications, documents you need, kids' overnight bags). After that initial walkthrough, feel free to step out. Your crew leader will call you with any questions."
+      },
+      {
+        question: "What happens with items that are already packed?",
+        answer: "If you've packed some boxes yourself, we'll load them as-is. Just make sure they're sealed, labeled with the destination room, and not too heavy to lift safely (50 lbs max per box is the rule of thumb). If we notice a box that feels fragile or poorly packed, we'll let you know and can repack it on the spot."
+      },
+      {
+        question: "Can I provide my own boxes and just hire you for packing labor?",
+        answer: "Absolutely. If you've already sourced boxes (grocery stores, Buy Nothing groups, your last move), we'll use what you have and supplement with our materials where needed. We recommend using uniform-size boxes when possible — they stack better in the truck and reduce shifting during transport."
+      }
+    ],
+    relatedSlugs: ['residential-moving', 'long-distance-moving', 'single-item-moves'],
+  },
+
+  'labor-only': {
+    metaDescription: "Professional loading and unloading for your truck, PODS, or container in Utah. Trained crews, no truck required.",
+    intro: "You've got the truck — or the pod, or the container. What you need is a crew that knows how to load it right. Our labor-only service gives you access to the same trained, permanent movers who handle our full-service moves, except you're in the driver's seat (literally, in some cases).",
+    sections: [
+      {
+        heading: "How Labor-Only Works With Your Truck or Container",
+        body: "You rent the vehicle or container from whoever you want — U-Haul, Penske, Budget, PODS, ABF U-Pack, 1-800-PACK-RAT, a friend's pickup truck, whatever. You schedule a time window, and our crew shows up to load, unload, or both.\n\nFor PODS and container services that sit in your driveway, we come out and load the container using the same careful padding and stacking methods we use on our own trucks. The container company picks it up and delivers it. When it arrives at your new address, we come back and unload. Same crew if the timing works out."
+      },
+      {
+        heading: "Why This Makes Financial Sense",
+        body: "A U-Haul truck from Orem to Denver might run $600–$900 depending on the season. Our labor-only crew for loading and unloading runs a fraction of what a full-service move would cost. You're saving on the transportation markup while still getting professional muscle for the heavy lifting — the part that actually causes injuries, damage, and arguments with friends.\n\nPODS and U-Pack are especially popular with customers who need flexibility. You load on your schedule (with our help), the container ships when you're ready, and we unload at the other end. It's the best of both worlds: professional handling without the full-service price tag."
+      },
+      {
+        heading: "What Our Crew Handles (and What They Don't)",
+        body: "Our labor-only crews handle furniture disassembly, wrapping, padding, loading, stacking, strapping, unloading, reassembly, and placement in your new home. They bring all necessary equipment — dollies, straps, pads, tools.\n\nWhat they don't do: drive your rental truck (insurance reasons), pack loose household items into boxes (that's our packing service), or make multiple trips between addresses with your vehicle. If you need packing, we can add that as a separate service. If you need transport, that's our full-service option."
+      }
+    ],
+    faqs: [
+      {
+        question: "How long does it take to load a PODS container?",
+        answer: "A 12-foot PODS container (roughly equivalent to a one-bedroom apartment) takes a two-person crew about 1.5–2 hours. A 16-foot container (two-to-three bedrooms) runs 2.5–3.5 hours. Time varies based on how much furniture needs disassembly, how far the container is from your front door, and whether you've pre-packed loose items."
+      },
+      {
+        question: "Can I rent a truck and have your crew load it at one address and unload at another?",
+        answer: "Yes — this is one of our most popular labor-only setups. You schedule us for two windows: loading at the origin and unloading at the destination. You (or someone you trust) drives the truck between locations. We charge separately for each window based on the crew time required."
+      },
+      {
+        question: "Do your labor-only crews bring furniture pads and equipment?",
+        answer: "Yes. Every labor-only crew arrives with quilted furniture pads, shrink wrap, basic tools for disassembly/reassembly, a dolly, and moving straps. You don't need to supply anything — just have the truck or container in place and accessible when the crew arrives."
+      }
+    ],
+    relatedSlugs: ['residential-moving', 'furniture-assembly', 'packing-services'],
+  },
+
+  'single-item-moves': {
+    metaDescription: "Piano, gun safe, and specialty item moving in Utah. Professional equipment and trained crews for oversized items.",
+    intro: "Some things are too heavy, too awkward, or too valuable to trust to two buddies and a YouTube tutorial. A grand piano. A 1,200-pound gun safe. Your grandmother's china hutch that's survived three generations and shouldn't be risked on a fourth move by amateurs.",
+    sections: [
+      {
+        heading: "Pianos: Weight, Balance, and Stakes",
+        body: "An upright piano weighs 300–500 pounds. A baby grand runs 500–600 pounds. A full concert grand can exceed 1,200 pounds. Beyond the weight, pianos are structurally delicate — legs, pedal mechanisms, and the finish are all vulnerable to even minor impacts.\n\nOur piano-trained crews use piano boards (specialized heavy-duty dollies), locking straps, padded blankets, and ramp systems designed for these instruments. Staircases get measured in advance. Floor protection is laid down on both ends. We've moved upright pianos down spiral staircases in Salt Lake City's Avenues homes and baby grands through sliding glass doors in Saratoga Springs new builds."
+      },
+      {
+        heading: "Gun Safes: Heavy, Top-Heavy, and Unforgiving",
+        body: "Gun safes are the single most common injury-causing item in DIY moves. A standard residential safe weighs 600–1,000 pounds, and the center of gravity sits high, making them prone to tipping on stairs and inclines. A safe that tips over going down basement stairs will go through a wall — and possibly through a person.\n\nWe use safe-specific dollies with pneumatic wheels, stair-climbing tracks, and a minimum three-person crew for any safe over 500 pounds. The route from the safe's current position to the truck gets planned in advance during the walkthrough, including floor protection and any door removals needed for clearance."
+      },
+      {
+        heading: "Other Specialty Items We Move Regularly",
+        body: "Hot tubs and spa equipment. Treadmills and ellipticals (Pelotons are especially common right now). Antique furniture that can't be tipped, tilted, or stacked. Large aquariums. Pool tables (we handle disassembly of the slate and felt). Commercial appliances like restaurant ranges and walk-in cooler components.\n\nFor any oversized or high-value single item, we do a dedicated walkthrough to assess weight, access points, and the equipment needed. You get a flat-rate quote for that specific item, not an hourly open-ended estimate."
+      }
+    ],
+    faqs: [
+      {
+        question: "How much does it cost to move a piano in Utah?",
+        answer: "Upright pianos typically run $200–$400 for a local move depending on stairs and access. Baby grands and grand pianos range $350–$800+ depending on the complexity. Stairs, narrow hallways, and distance from the truck all factor in. We quote a flat rate after seeing the piano and the access points — no hourly surprises."
+      },
+      {
+        question: "Can you move a gun safe up or down stairs?",
+        answer: "Yes — this is one of our most requested single-item jobs. We use stair-climbing equipment specifically rated for safe weights. Going down is actually harder than going up (gravity works against you). We assess the staircase during the walkthrough to determine crew size and equipment needs. Most residential safe staircase moves require a three-to-four-person crew."
+      },
+      {
+        question: "Why shouldn't I just move a heavy item myself?",
+        answer: "Because the math doesn't work in your favor. A single ER visit for a back injury costs more than hiring professionals for the year. A dropped piano or tipped gun safe damages your floors, walls, door frames, and potentially the item itself — repairs that quickly exceed $1,000. Our crew has the equipment, the training, and the insurance to handle it safely. That's what you're paying for."
+      }
+    ],
+    relatedSlugs: ['residential-moving', 'delivery-services', 'furniture-assembly'],
+  },
+
+  'furniture-assembly': {
+    metaDescription: "Furniture disassembly and reassembly for moves in Utah. Bed frames, desks, IKEA furniture, and more. Hardware kept organized.",
+    intro: "Furniture that was built in the room often can't leave the room in one piece. Bed frames, sectional sofas, L-shaped desks, modular bookshelves, entertainment centers — all of it needs to come apart for transport and go back together at the new place. Our crews do this as part of every full-service move, and we also offer it as a standalone service.",
+    sections: [
+      {
+        heading: "Disassembly: Organized Down to the Last Screw",
+        body: "Every piece of furniture we take apart follows the same protocol. Hardware (bolts, screws, cam locks, dowels, Allen keys) goes into labeled zip-lock bags that get taped directly to the piece they belong to. We photograph complex assemblies before disassembly so reassembly isn't guesswork.\n\nThis matters more than people realize. A single missing cam lock can make a bookshelf wobbly. A cross-threaded bolt can strip a pre-drilled hole in particleboard and ruin the piece. Our crews use the right tools — not whatever happens to be in the junk drawer — and they handle each piece knowing it needs to come back together perfectly at the other end."
+      },
+      {
+        heading: "IKEA, Wayfair, and Flat-Pack Furniture",
+        body: "Flat-pack furniture has specific reassembly challenges. Cam locks and wooden dowels in particle board have limited disassembly cycles — you can only take them apart and put them back together so many times before the holes loosen. Our crews know which IKEA pieces (Malm dressers, Kallax shelves, Hemnes beds) can safely be moved intact and which need careful disassembly.\n\nWe also assemble brand-new flat-pack furniture. If you've just moved and have a stack of IKEA boxes waiting, our crew can build them while they're at your place after the unload. It saves you a full weekend of swearing at wordless instruction manuals."
+      },
+      {
+        heading: "What We Commonly Disassemble and Reassemble",
+        body: "Bed frames (platform beds, sleigh beds, bunk beds, adjustable bases). Dining tables and extensions. Office desks (L-shaped, standing desks with motorized frames, hutch units). Bookshelves and entertainment centers. Outdoor furniture (patio sets, pergola components, gazebo frames). Exercise equipment (treadmills, weight benches, cable machines).\n\nFor antique furniture with dovetail joints, mortise-and-tenon construction, or hand-carved elements, we assess during the walkthrough whether disassembly is even advisable. Sometimes the safest move is wrapping it intact and planning the transport route around the furniture's dimensions."
+      }
+    ],
+    faqs: [
+      {
+        question: "Do you charge extra for furniture assembly on a full-service move?",
+        answer: "No. Disassembly at the origin and reassembly at the destination are included in every full-service move. Our crew will take apart bed frames, tables, desks, and shelves as part of the loading process and put them back together after unloading. It's part of the service, not an add-on."
+      },
+      {
+        question: "Can you assemble brand-new furniture that just arrived in boxes?",
+        answer: "Yes — we offer standalone assembly for new flat-pack furniture from IKEA, Wayfair, Amazon, Target, or any other retailer. If you're combining it with a move, the crew can build new pieces after unloading. If it's a standalone job, we schedule it separately. Most common: bed frames, desks, and bookshelves."
+      },
+      {
+        question: "What if a piece of furniture is too damaged to reassemble?",
+        answer: "If we discover during disassembly that a piece has structural damage (stripped holes, cracked panels, broken joints), we'll let you know before proceeding. We won't force a reassembly that would result in an unsafe or unstable piece of furniture. We can often reinforce or repair minor issues on-site, but we'll always get your approval first."
+      }
+    ],
+    relatedSlugs: ['residential-moving', 'labor-only', 'single-item-moves'],
+  },
+
+  'delivery-services': {
+    metaDescription: "Heavy item pickup and delivery in Utah. Marketplace purchases, store pickups, appliance delivery. Quick scheduling.",
+    intro: "You bought a couch off Facebook Marketplace, but the seller's in Draper and it won't fit in your Subaru. You ordered an appliance from a store that doesn't deliver. You won a dresser on an estate sale and need someone with a truck and the muscle to get it home. That's exactly what this service is for.",
+    sections: [
+      {
+        heading: "How Delivery Service Differs From a Full Move",
+        body: "A delivery is a point-to-point pickup and drop-off — one item or a small batch of items, one pickup location, one destination. There's no packing, no walkthrough, no full-home inventory. You tell us what it is, where it's coming from, where it's going, and when you need it.\n\nThis makes scheduling fast. Most deliveries can be booked within a few days, and we often slot them into crew schedules on shorter notice than full moves. If you need something picked up and delivered within the same week, this is usually doable."
+      },
+      {
+        heading: "What People Use This Service For",
+        body: "Facebook Marketplace, KSL Classifieds, and OfferUp purchases are the most common — couches, tables, dressers, appliances, workout equipment. The seller is across town, the item is heavy, and you don't have a truck.\n\nStore pickups are another big one. You find a better price at a retailer that doesn't offer home delivery, or you bought a floor model washer/dryer that needs to be picked up today. We handle it.\n\nWe also do estate sale pickups, storage unit retrievals, and small-batch deliveries for businesses (office furniture from a surplus dealer, restaurant equipment from a distributor). If it needs to get from point A to point B and it's too big for your car, we'll move it."
+      },
+      {
+        heading: "Pricing and Scheduling",
+        body: "Deliveries are priced based on the number of items, pickup/drop-off distance, and whether stairs or special handling are involved. A single couch moved across Orem might cost as little as $150. A washer/dryer set from a Salt Lake City warehouse to a Provo apartment runs higher based on distance and stair carry.\n\nWe quote flat rates — no hourly billing with a vague time estimate. You know the cost before we show up. Scheduling is flexible: we can often accommodate same-week requests, and we'll work around your availability for the delivery window."
+      }
+    ],
+    faqs: [
+      {
+        question: "Can you pick up a Marketplace purchase from a private seller?",
+        answer: "Yes — this is one of our most common delivery requests. You coordinate the pickup time with the seller, let us know the address and item details, and our crew handles the rest. We recommend being present (or having the seller present) at pickup to confirm the item condition before we load it."
+      },
+      {
+        question: "Do you deliver appliances and hook them up?",
+        answer: "We deliver appliances and place them in position. Basic hookup (connecting a washer to existing water lines, sliding a dryer to the outlet, leveling a fridge) is something our crews can handle. Complex installation (gas line connections, electrical modifications, plumbing work) should be done by a licensed tradesperson. We'll let you know at booking whether your specific appliance needs professional installation."
+      },
+      {
+        question: "What's the minimum for a delivery job?",
+        answer: "We don't have a formal minimum, but our base rate covers crew time and truck dispatch, so even a single small item will have a base cost. For very small or lightweight items that would fit in a car, this service may not be cost-effective compared to asking a friend or using a rideshare-style delivery app. We're best suited for items that are genuinely too heavy or bulky for one or two people to handle safely."
+      }
+    ],
+    relatedSlugs: ['single-item-moves', 'labor-only', 'furniture-assembly'],
+  },
+};
+
+const content = contentMap[service.slug];
+const relatedServices = content.relatedSlugs
+  .map((slug) => servicesData.services.find((s) => s.slug === slug))
+  .filter(Boolean);
+
+const title = `${service.name} in Orem, Utah | Utah's Moving`;
+const description = content.metaDescription;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": service.name,
+  "description": content.metaDescription,
+  "provider": {
+    "@type": "MovingCompany",
+    "name": "Utah's Moving and Storage",
+    "telephone": "+18019800223",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "240 Garden Park",
+      "addressLocality": "Orem",
+      "addressRegion": "UT",
+      "postalCode": "84057",
+      "addressCountry": "US",
+    },
+  },
+  "areaServed": {
+    "@type": "State",
+    "name": "Utah",
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": content.faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://utahsmovingandstorage.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://utahsmovingandstorage.com/services/" },
+    { "@type": "ListItem", "position": 3, "name": service.shortName || service.name },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  schema={[serviceSchema, faqSchema, breadcrumbSchema]}
+>
+
+  <!-- Page Header -->
+  <section class="bg-background pt-32 pb-12">
+    <div class="mx-auto max-w-6xl px-6">
+      <Breadcrumb items={[
+        { label: "Home", href: "/" },
+        { label: "Services", href: "/services/" },
+        { label: service.shortName || service.name },
+      ]} />
+      <span class="section-label">{service.shortName || service.name}</span>
+      <h1 class="section-heading mt-4">{service.name} in Orem, Utah</h1>
+      <p class="mt-6 max-w-2xl font-body text-base leading-relaxed text-dark/70 md:text-lg">
+        {content.intro}
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="bg-background pb-16 md:pb-24" aria-label="Service details">
+    <div class="mx-auto max-w-3xl px-6">
+      {content.sections.map((section) => (
+        <div class="mb-12 last:mb-0">
+          <h2 class="font-heading text-2xl font-bold tracking-tight text-dark md:text-3xl">
+            {section.heading}
+          </h2>
+          {section.body.split('\n\n').map((paragraph) => (
+            <p class="mt-4 font-body leading-relaxed text-dark/70">{paragraph}</p>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="bg-white py-16 md:py-24" aria-label="Frequently asked questions">
+    <div class="mx-auto max-w-3xl px-6">
+      <span class="section-label">Common Questions</span>
+      <h2 class="section-heading mt-4 text-2xl md:text-3xl">
+        {service.shortName || service.name} FAQ
+      </h2>
+
+      <div class="mt-10">
+        {content.faqs.map((faq, i) => (
+          <details class="group border-b border-dark/10" open={i === 0}>
+            <summary class="flex min-h-[48px] cursor-pointer items-center justify-between py-6 text-left font-heading text-lg font-bold text-dark">
+              <span>{faq.question}</span>
+              <span class="ml-4 flex-shrink-0 text-xl text-accent transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="pb-6">
+              <p class="font-body leading-relaxed text-dark/70">{faq.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="bg-background py-16 md:py-24" aria-label="Related services">
+    <div class="mx-auto max-w-6xl px-6">
+      <span class="section-label">Also Looking For</span>
+      <h2 class="section-heading mt-4 text-2xl md:text-3xl">Related Services</h2>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {relatedServices.map((related) => (
+          <a
+            href={`/services/${related!.slug}/`}
+            class="group block rounded-card border border-dark/5 bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-lg"
+          >
+            <h3 class="font-heading text-lg font-bold text-dark">{related!.name}</h3>
+            <p class="mt-2 font-body text-sm leading-relaxed text-dark/60">{related!.description}</p>
+            <span class="mt-4 inline-flex items-center gap-1 font-body text-sm font-medium text-accent transition-transform duration-300 ease-magnetic group-hover:translate-x-1">
+              Learn more
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="bg-primary py-20 md:py-28" aria-label="Get started">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <span class="font-data text-xs uppercase tracking-[0.2em] text-accent">Let's Talk About Your Move</span>
+      <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-white md:text-5xl">
+        Get Your Free Estimate
+      </h2>
+      <p class="mt-6 font-body text-base leading-relaxed text-white/70 md:text-lg">
+        Tell us what you need and we'll put together a transparent, no-obligation quote. No temp workers, no hidden fees — just a straightforward number from a family-owned team.
+      </p>
+      <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+        <a class="btn-primary" href="/contact/">
+          <span class="btn-primary-bg"></span>
+          <span class="btn-primary-label">Get Your Free Estimate</span>
+        </a>
+        <a
+          href="tel:+18019800223"
+          class="inline-flex items-center gap-2 rounded-full border-2 border-white/20 px-8 py-4 font-body font-semibold text-white transition-all duration-300 ease-magnetic hover:scale-[1.03] hover:border-white/40"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          (801) 980-0223
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

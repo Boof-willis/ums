@@ -1,0 +1,95 @@
+---
+const testimonials = [
+  {
+    name: 'Lisa C.',
+    text: 'The movers were incredible! They showed up on time and immediately went to work. They were friendly and professional and very respectful of our home and items. They wrapped and moved our furniture with great care. They were an absolute pleasure to work with and I highly recommend this company!',
+    tall: true,
+  },
+  {
+    name: 'Sandy C.',
+    text: "These guys are the best! From the very first contact they were friendly, professional and responsive. The estimate was fair and accurate. They moved us 850 miles to another state and everything arrived without damage. Best moving experience ever!",
+    tall: false,
+  },
+  {
+    name: 'Jonathan E.',
+    text: "Joshua and Danny provided hands down the best service I've ever received from a moving company. They were fast, professional, even disassembled and reassembled my bed. 10/10",
+    tall: false,
+  },
+  {
+    name: 'Alyssa W.',
+    text: "We've used them three times now. They are on time, careful with our things, professional, very kind, and get things done in a timely manner. I would use them again and again!",
+    tall: true,
+  },
+];
+---
+
+<section id="testimonials" class="bg-dark py-20 md:py-32" aria-label="Client testimonials">
+  <div class="mx-auto max-w-6xl px-6">
+    <!-- Section header -->
+    <div class="mb-14 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="font-data text-xs uppercase tracking-[0.2em] text-accent">CLIENT VOICES</p>
+        <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-white md:text-5xl">
+          Don't Take Our Word for It
+        </h2>
+      </div>
+
+      <!-- Google rating badge -->
+      <div class="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 backdrop-blur-sm">
+        <svg class="h-5 w-5 flex-shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <span class="font-data text-xs font-medium uppercase tracking-widest text-white/80">
+          Rated 5.0 on Google
+        </span>
+      </div>
+    </div>
+
+    <!-- Testimonials masonry grid -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+      {testimonials.map((t, i) => (
+        <div
+          class:list={[
+            'rounded-card border border-white/10 bg-white/5 p-8',
+            t.tall && 'md:row-span-2',
+          ]}
+        >
+          {/* Quote mark */}
+          <span class="block font-heading text-6xl leading-none text-accent opacity-50" aria-hidden="true">&ldquo;</span>
+
+          {/* Testimonial text */}
+          <p class="mt-2 font-body text-lg leading-relaxed text-white/90">
+            {t.text}
+          </p>
+
+          {/* Reviewer */}
+          <p class="mt-6 font-data text-xs uppercase tracking-widest text-white/40">
+            {t.name}
+          </p>
+
+          {/* Stars */}
+          <div class="mt-2 flex gap-1" aria-label="5 out of 5 stars">
+            {Array.from({ length: 5 }).map(() => (
+              <svg class="h-4 w-4 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+            ))}
+          </div>
+        </div>
+      ))}
+
+    </div>
+
+    <!-- Exploratory CTA -->
+    <div class="mt-16 text-center">
+      <p class="font-body text-white/60">Not sure which service you need?</p>
+      <a
+        href="/services/"
+        class="link-lift mt-3 inline-block font-body text-accent transition-colors duration-200 hover:text-accent/80"
+      >
+        Explore Our Services →
+      </a>
+    </div>
+  </div>
+</section>

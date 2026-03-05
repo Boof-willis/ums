@@ -1,0 +1,53 @@
+{
+  "priorityCities": [
+    {
+      "slug": "orem",
+      "name": "Orem",
+      "state": "UT",
+      "isPriority": true,
+      "description": "Our home base. Utah's Moving and Storage is headquartered in Orem, and we know this city block by block — from the neighborhoods near UVU campus to the family communities along State Street. Whether you're upgrading from an apartment to your first home or downsizing after the kids move out, our Orem crews are minutes away.",
+      "neighborhoods": ["University Place", "State Street corridor", "Cascade area", "Timpanogos neighborhood"]
+    },
+    {
+      "slug": "provo",
+      "name": "Provo",
+      "state": "UT",
+      "isPriority": true,
+      "description": "Between BYU move-ins, young families buying starter homes in the Joaquin neighborhood, and retirees settling near the Provo River Trail, we handle more moves in Provo than almost anywhere else. We get the tight apartment stairwells, the narrow downtown streets, and the specific challenges of moving in a college town.",
+      "neighborhoods": ["Downtown Provo", "BYU campus area", "Joaquin", "Edgemont", "Provo River Trail area"]
+    },
+    {
+      "slug": "lehi",
+      "name": "Lehi",
+      "state": "UT",
+      "isPriority": true,
+      "description": "Lehi's Silicon Slopes growth means new construction neighborhoods popping up monthly. We move tech professionals into Traverse Mountain, families into the Holbrook Farms area, and businesses into the office parks along the I-15 corridor. If your move involves navigating Lehi's construction zones, we've done it hundreds of times.",
+      "neighborhoods": ["Traverse Mountain", "Holbrook Farms", "Thanksgiving Point area", "Jordan Willows"]
+    },
+    {
+      "slug": "salt-lake-city",
+      "name": "Salt Lake City",
+      "state": "UT",
+      "isPriority": true,
+      "description": "From Capitol Hill Victorians with narrow staircases to Sugar House bungalows and downtown high-rise condos, Salt Lake moves come with unique challenges. We know which buildings need elevator reservations, where parking permits are required, and how to handle the city's older homes with care.",
+      "neighborhoods": ["Sugar House", "Capitol Hill", "The Avenues", "Downtown", "Liberty Park", "9th & 9th"]
+    },
+    {
+      "slug": "saratoga-springs",
+      "name": "Saratoga Springs",
+      "state": "UT",
+      "isPriority": true,
+      "description": "One of Utah's fastest-growing cities means a constant stream of families moving into brand-new construction. We're experienced with the Harvest Hills, Jacobs Ranch, and Talus Ridge communities. New builds come with their own moving quirks — fresh paint, unfinished landscaping, tight garage access — and we handle all of it.",
+      "neighborhoods": ["Harvest Hills", "Jacobs Ranch", "Talus Ridge", "Lake Mountain area"]
+    }
+  ],
+  "allCities": [
+    "Orem", "Provo", "Lehi", "Saratoga Springs", "Spanish Fork",
+    "Salt Lake City", "Sandy", "Draper", "Park City", "West Jordan",
+    "Logan", "Ogden", "Layton", "Kaysville", "Bountiful", "Farmington",
+    "American Fork", "Pleasant Grove", "Lindon", "Springville", "Payson",
+    "Mapleton", "Eagle Mountain", "Highland", "Alpine", "Herriman",
+    "Riverton", "South Jordan", "Midvale", "Murray", "Cottonwood Heights",
+    "Holladay", "Millcreek", "Heber City", "Midway", "Vineyard", "Cedar Hills"
+  ]
+}

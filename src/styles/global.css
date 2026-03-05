@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #2B2B2B;
+    background-color: #FAF8F5;
+  }
+
+  ::selection {
+    background-color: #C4A265;
+    color: #1B2A4A;
+  }
+
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: #C4A265;
+    padding: 1rem 2rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #fff;
+    transition: transform 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .btn-primary:hover {
+    transform: scale(1.03);
+  }
+  .btn-primary:focus-visible {
+    outline: 2px solid #C4A265;
+    outline-offset: 2px;
+  }
+
+  .btn-primary .btn-primary-bg {
+    position: absolute;
+    inset: 0;
+    transform: translateY(100%);
+    background-color: #1B2A4A;
+    transition: transform 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .btn-primary:hover .btn-primary-bg {
+    transform: translateY(0);
+  }
+
+  .btn-primary-label {
+    @apply relative z-10 font-semibold tracking-wide;
+  }
+
+  .btn-secondary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 9999px;
+    border: 2px solid rgba(27, 42, 74, 0.2);
+    background-color: transparent;
+    padding: 1rem 2rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1B2A4A;
+    transition: all 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .btn-secondary:hover {
+    transform: scale(1.03);
+    border-color: rgba(27, 42, 74, 0.4);
+  }
+  .btn-secondary:focus-visible {
+    outline: 2px solid #1B2A4A;
+    outline-offset: 2px;
+  }
+
+  .section-label {
+    @apply font-data text-xs uppercase tracking-[0.2em] text-accent;
+  }
+
+  .section-heading {
+    @apply font-heading text-3xl font-bold tracking-tight text-dark md:text-5xl;
+  }
+
+  .link-lift {
+    @apply transition-transform duration-300 ease-magnetic hover:-translate-y-[1px];
+  }
+}

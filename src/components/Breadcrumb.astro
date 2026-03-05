@@ -1,0 +1,50 @@
+---
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+interface Props {
+  items: BreadcrumbItem[];
+}
+const { items } = Astro.props;
+
+const schemaItems = items.map((item, i) => ({
+  "@type": "ListItem",
+  "position": i + 1,
+  "name": item.label,
+  ...(item.href ? { "item": `https://utahsmovingandstorage.com${item.href}` } : {}),
+}));
+---
+
+<nav aria-label="Breadcrumb" class="mb-6">
+  <ol class="flex items-center gap-2 flex-wrap">
+    {items.map((item, i) => (
+      <li class="flex items-center gap-2 font-data text-xs uppercase tracking-widest">
+        {i > 0 && (
+          <span class="text-dark/20" aria-hidden="true">›</span>
+        )}
+        {item.href ? (
+          <a
+            href={item.href}
+            class="text-dark/40 transition-colors hover:text-accent link-lift"
+          >
+            {item.label}
+          </a>
+        ) : (
+          <span class="text-dark/70 font-medium" aria-current="page">
+            {item.label}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": schemaItems,
+  })}
+/>

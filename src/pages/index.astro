@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import Features from '../components/Features.astro';
+import SocialProof from '../components/SocialProof.astro';
+import CounterStats from '../components/CounterStats.astro';
+import Philosophy from '../components/Philosophy.astro';
+import Protocol from '../components/Protocol.astro';
+import FAQ from '../components/FAQ.astro';
+import GetStarted from '../components/GetStarted.astro';
+import ServiceArea from '../components/ServiceArea.astro';
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "MovingCompany",
+    "name": "Utah's Moving and Storage",
+    "description": "Family-owned professional moving company serving residential, commercial, and long-distance moves across Utah and nationwide. No temp workers — every crew member is a trained, permanent employee.",
+    "url": "https://utahsmovingandstorage.com",
+    "telephone": "+18019800223",
+    "email": "info@utahsmovingandstorage.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "240 Garden Park",
+      "addressLocality": "Orem",
+      "addressRegion": "UT",
+      "postalCode": "84057",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.2969,
+      "longitude": -111.6946
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Orem", "containedInPlace": { "@type": "State", "name": "Utah" } },
+      { "@type": "City", "name": "Provo", "containedInPlace": { "@type": "State", "name": "Utah" } },
+      { "@type": "City", "name": "Lehi", "containedInPlace": { "@type": "State", "name": "Utah" } },
+      { "@type": "City", "name": "Salt Lake City", "containedInPlace": { "@type": "State", "name": "Utah" } },
+      { "@type": "City", "name": "Saratoga Springs", "containedInPlace": { "@type": "State", "name": "Utah" } },
+      { "@type": "City", "name": "Sandy", "containedInPlace": { "@type": "State", "name": "Utah" } },
+      { "@type": "City", "name": "Draper", "containedInPlace": { "@type": "State", "name": "Utah" } },
+      { "@type": "City", "name": "Park City", "containedInPlace": { "@type": "State", "name": "Utah" } },
+      { "@type": "State", "name": "Utah" }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "07:00",
+        "closes": "20:00"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "100",
+      "bestRating": "5"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "Lisa C." },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+        "reviewBody": "The movers were incredible! They showed up on time and immediately went to work. They were friendly and professional and very respectful of our home and items."
+      },
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "Sandy C." },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+        "reviewBody": "They moved us 850 miles to another state and everything arrived without damage. Best moving experience ever!"
+      },
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "Jonathan E." },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+        "reviewBody": "Joshua and Danny provided hands down the best service I've ever received from a moving company."
+      }
+    ],
+    "priceRange": "$$",
+    "image": "https://utahsmovingandstorage.com/images/og-image.jpg",
+    "sameAs": []
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Utah's Moving and Storage",
+    "url": "https://utahsmovingandstorage.com",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://utahsmovingandstorage.com/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does a local move in Utah cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every move is different. Most local moves in the Orem/Provo area start in the range of $300–$800 for smaller apartments and go up from there for full homes. Request a free estimate for an accurate, itemized quote."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you use temp workers or day laborers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. Every person on your moving crew is a permanent, W-2 employee of Utah's Moving and Storage. They're background checked, drug tested, and trained to crew leader level before their first job."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What areas do you serve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We're based in Orem and serve the entire Wasatch Front — Provo, Lehi, Salt Lake City, Sandy, Draper, Saratoga Springs, Park City, and everywhere in between. For long-distance moves, we handle relocations of 400+ miles anywhere in the continental United States."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens on moving day?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your assigned crew arrives at the scheduled time in a clean, branded truck with all necessary equipment. They handle disassembly, wrapping, loading, transport, unloading, and reassembly. Before leaving, your crew leader does a final walkthrough with you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you offer packing services?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — full packing, partial packing, or no packing at all. Our packers bring all materials and pack everything from kitchen dishes to closet contents."
+        }
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title="Moving Company in Orem, Utah | Utah's Moving and Storage"
+  description="Family-owned Orem moving company with trained, permanent crews — no temp workers. Local, long-distance, and commercial moves across Utah. Get your free estimate today."
+  schema={schema}
+>
+  <Hero />
+  <TrustBar />
+  <Features />
+  <SocialProof />
+  <CounterStats />
+  <Philosophy />
+  <Protocol />
+  <FAQ />
+  <GetStarted />
+  <ServiceArea />
+</BaseLayout>

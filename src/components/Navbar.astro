@@ -1,0 +1,117 @@
+---
+import NavbarIsland from './NavbarIsland.jsx';
+
+const navLinks = [
+  { label: 'Services', href: '/services/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Service Areas', href: '/service-areas/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+
+<nav
+  id="navbar"
+  class="fixed left-1/2 top-0 z-[100] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 pt-4 md:pt-6"
+  aria-label="Main navigation"
+>
+  <div
+    id="navbar-pill"
+    class="flex items-center justify-between rounded-full bg-background/80 px-4 py-3 backdrop-blur-xl border border-dark/10 transition-all duration-300 ease-magnetic md:px-8 md:py-4"
+  >
+    <!-- Logo -->
+    <a href="/" class="link-lift flex-shrink-0" aria-label="Utah's Moving and Storage — Home">
+      <img
+        id="navbar-logo"
+        src="/images/logo.png"
+        alt="Utah's Moving and Storage Company"
+        width="180"
+        height="48"
+        class="h-8 w-auto md:h-10 transition-[filter] duration-300"
+      />
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="hidden items-center gap-1 md:flex" role="list">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="link-lift rounded-full px-4 py-2 font-body text-sm font-medium text-dark/70 transition-colors duration-200 hover:text-primary"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Right side: CTA + Hamburger -->
+    <div class="flex items-center gap-3">
+      <!-- CTA Button -->
+      <a
+        href="#get-started"
+        class="btn-primary px-5 py-2.5 text-sm md:px-7 md:py-3 md:text-base"
+      >
+        <span class="btn-primary-bg"></span>
+        <span class="btn-primary-label">Get Your Free Estimate</span>
+      </a>
+
+      <!-- Hamburger (mobile only) -->
+      <button
+        id="hamburger-btn"
+        type="button"
+        class="relative z-[110] flex h-10 w-10 items-center justify-center rounded-full text-primary transition-colors duration-200 md:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg id="hamburger-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="close-icon" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Panel -->
+  <div
+    id="mobile-menu"
+    class="pointer-events-none invisible fixed inset-0 z-[105] flex flex-col items-center justify-center bg-dark/95 opacity-0 backdrop-blur-xl transition-all duration-500 ease-magnetic md:hidden"
+    aria-hidden="true"
+  >
+    <ul class="flex flex-col items-center gap-6" role="list">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="mobile-nav-link font-heading text-3xl font-bold text-white/90 transition-all duration-300 hover:text-accent"
+            tabindex="-1"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 flex flex-col items-center gap-4">
+      <a
+        href="#get-started"
+        class="btn-primary px-10 py-4 text-lg"
+        tabindex="-1"
+      >
+        <span class="btn-primary-bg"></span>
+        <span class="btn-primary-label">Get Your Free Estimate</span>
+      </a>
+      <a
+        href="tel:+18019800223"
+        class="font-data text-sm tracking-widest text-white/50 transition-colors duration-200 hover:text-accent"
+        tabindex="-1"
+      >
+        (801) 980-0223
+      </a>
+    </div>
+  </div>
+
+  <NavbarIsland client:idle />
+</nav>

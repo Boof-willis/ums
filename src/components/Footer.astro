@@ -1,0 +1,105 @@
+---
+import servicesData from '../data/services.json';
+
+const topServices = servicesData.services.slice(0, 6);
+---
+
+<footer class="relative mt-20 rounded-t-[4rem] bg-primary pt-20 pb-10" aria-label="Site footer">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="grid gap-12 md:grid-cols-4">
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <a href="/" aria-label="Utah's Moving and Storage — Home">
+          <img
+            src="/images/logo.png"
+            alt="Utah's Moving and Storage Company"
+            width="180"
+            height="48"
+            class="h-10 w-auto brightness-0 invert"
+          />
+        </a>
+        <p class="mt-4 font-body text-sm text-white/50 leading-relaxed">
+          Family-owned professional movers serving Utah since 2015. No temp workers, no surprises — just people who care about your stuff.
+        </p>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="font-data text-xs font-semibold uppercase tracking-widest text-accent">Services</h3>
+        <ul class="mt-4 space-y-3">
+          {topServices.map((service) => (
+            <li>
+              <a href={`/services/${service.slug}/`} class="font-body text-sm text-white/60 transition-colors hover:text-white link-lift">
+                {service.shortName}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h3 class="font-data text-xs font-semibold uppercase tracking-widest text-accent">Company</h3>
+        <ul class="mt-4 space-y-3">
+          <li><a href="/about/" class="font-body text-sm text-white/60 transition-colors hover:text-white link-lift">About Us</a></li>
+          <li><a href="/service-areas/" class="font-body text-sm text-white/60 transition-colors hover:text-white link-lift">Service Areas</a></li>
+          <li><a href="/contact/" class="font-body text-sm text-white/60 transition-colors hover:text-white link-lift">Contact</a></li>
+          <li><a href="/privacy/" class="font-body text-sm text-white/60 transition-colors hover:text-white link-lift">Privacy Policy</a></li>
+          <li><a href="/terms/" class="font-body text-sm text-white/60 transition-colors hover:text-white link-lift">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h3 class="font-data text-xs font-semibold uppercase tracking-widest text-accent">Contact</h3>
+        <ul class="mt-4 space-y-3">
+          <li>
+            <a href="tel:+18019800223" class="font-body text-sm text-white/90 transition-colors hover:text-white link-lift">
+              (801) 980-0223
+            </a>
+          </li>
+          <li>
+            <a href="mailto:info@utahsmovingandstorage.com" class="font-body text-sm text-white/60 transition-colors hover:text-white link-lift">
+              info@utahsmovingandstorage.com
+            </a>
+          </li>
+          <li class="font-body text-sm text-white/40">
+            240 Garden Park<br />
+            Orem, UT 84057
+          </li>
+          <li class="font-body text-sm text-white/40">
+            Mon–Sat 7am–8pm
+          </li>
+        </ul>
+
+        <div class="mt-6 flex items-center gap-2">
+          <svg class="h-4 w-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <span class="font-data text-xs text-white/50">5.0 on Google · 100+ reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="mt-16 border-t border-white/10 pt-8">
+      <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+        <!-- Legal -->
+        <p class="font-data text-xs text-white/30">
+          &copy; {new Date().getFullYear()} Utah's Moving and Storage. All rights reserved. License #11735591-0160.
+        </p>
+
+        <!-- System Status -->
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+          </span>
+          <span class="font-data text-xs uppercase tracking-widest text-white/30">
+            System Operational — All Services Active
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

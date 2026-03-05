@@ -1,0 +1,49 @@
+---
+import CounterStatsAnimation from './CounterStatsAnimation.jsx';
+---
+
+<section id="stats" class="bg-background py-20 md:py-28">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+
+      <div class="text-center">
+        <p class="font-heading text-4xl font-bold text-primary md:text-6xl">
+          <span class="counter-number" data-target="10">10+</span>
+        </p>
+        <p class="mt-2 font-data text-xs uppercase tracking-widest text-dark/40">
+          Years in Business
+        </p>
+      </div>
+
+      <div class="text-center">
+        <p class="font-heading text-4xl font-bold text-primary md:text-6xl">
+          <span class="counter-number" data-target="1800">1,800+</span>
+        </p>
+        <p class="mt-2 font-data text-xs uppercase tracking-widest text-dark/40">
+          Moves Completed
+        </p>
+      </div>
+
+      <div class="text-center">
+        <p class="font-heading text-4xl font-bold text-primary md:text-6xl">
+          <span class="counter-number" data-target="5.0">5.0</span>
+        </p>
+        <p class="mt-2 font-data text-xs uppercase tracking-widest text-dark/40">
+          Google Rating
+        </p>
+      </div>
+
+      <div class="text-center">
+        <p class="font-heading text-4xl font-bold text-primary md:text-6xl">
+          <span class="counter-number" data-target="0">0</span>
+        </p>
+        <p class="mt-2 font-data text-xs uppercase tracking-widest text-dark/40">
+          Temp Workers Used
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <CounterStatsAnimation client:visible />
+</section>

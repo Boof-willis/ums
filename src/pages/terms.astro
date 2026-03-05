@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="Terms of Service | Utah's Moving and Storage"
+  description="Terms of service for Utah's Moving and Storage website and services."
+  canonicalUrl="https://utahsmovingandstorage.com/terms/"
+>
+
+  <!-- PLACEHOLDER: Replace with actual terms of service before launch -->
+
+  <section class="bg-background pt-32 pb-20 md:pb-28" aria-label="Terms of service">
+    <div class="mx-auto max-w-3xl px-6">
+
+      <Breadcrumb items={[
+        { label: "Home", href: "/" },
+        { label: "Terms of Service" },
+      ]} />
+
+      <h1 class="section-heading mt-4">Terms of Service</h1>
+      <p class="mt-4 font-data text-xs uppercase tracking-widest text-dark/40">
+        Last Updated: March 4, 2026
+      </p>
+
+      <div class="mt-12 space-y-10 font-body text-dark/80 leading-relaxed">
+
+        <div>
+          <h2 class="font-heading text-xl font-bold text-dark md:text-2xl">Acceptance of Terms</h2>
+          <p class="mt-4">
+            By accessing and using the Utah's Moving and Storage website ("Site") and services, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our Site or services.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-heading text-xl font-bold text-dark md:text-2xl">Services</h2>
+          <p class="mt-4">
+            Utah's Moving and Storage provides residential, commercial, and long-distance moving services, as well as packing, unpacking, labor-only, and specialty item moving services throughout Utah and nationwide. All services are subject to availability and the specific terms agreed upon in your moving estimate or contract.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-heading text-xl font-bold text-dark md:text-2xl">Estimates and Pricing</h2>
+          <p class="mt-4">
+            Moving estimates provided by Utah's Moving and Storage are based on the information you provide about your move. Final pricing may vary if the actual scope of work differs from what was described during the estimate process, including but not limited to:
+          </p>
+          <ul class="mt-4 list-disc space-y-2 pl-6">
+            <li>Additional items not disclosed at the time of the estimate.</li>
+            <li>Access difficulties at the origin or destination (narrow stairways, long carries, elevator restrictions, etc.).</li>
+            <li>Additional services requested on moving day.</li>
+          </ul>
+          <p class="mt-4">
+            Any changes to the estimated price will be discussed with you before additional work is performed. We do not engage in bait-and-switch pricing practices.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-heading text-xl font-bold text-dark md:text-2xl">Liability</h2>
+          <p class="mt-4">
+            Utah's Moving and Storage carries appropriate insurance and is fully licensed (License #11735591-0160). Our liability for loss or damage to your belongings is governed by the valuation option you select prior to your move:
+          </p>
+          <ul class="mt-4 list-disc space-y-2 pl-6">
+            <li><strong>Released Value Protection:</strong> Basic coverage included at no additional charge, covering items at $0.60 per pound per article.</li>
+            <li><strong>Full Value Protection:</strong> Enhanced coverage available for an additional fee, under which we are liable for the replacement value or repair of lost or damaged items.</li>
+          </ul>
+          <p class="mt-4">
+            Claims for loss or damage must be submitted in writing within a reasonable timeframe following your move. Detailed claim procedures will be provided with your moving agreement.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-heading text-xl font-bold text-dark md:text-2xl">Cancellation Policy</h2>
+          <p class="mt-4">
+            We understand plans change. If you need to cancel or reschedule your move, please notify us as soon as possible. Cancellations made with reasonable advance notice will not incur a fee. Last-minute cancellations or no-shows may be subject to a cancellation fee to cover crew scheduling and preparation costs.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-heading text-xl font-bold text-dark md:text-2xl">Governing Law</h2>
+          <p class="mt-4">
+            These Terms of Service are governed by and construed in accordance with the laws of the State of Utah. Any disputes arising from these terms or your use of our services shall be resolved in the courts of Utah County, Utah.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-heading text-xl font-bold text-dark md:text-2xl">Contact</h2>
+          <p class="mt-4">
+            If you have questions about these terms, contact us at:
+          </p>
+          <div class="mt-4 rounded-xl border border-dark/5 bg-white p-6">
+            <p class="font-heading font-bold text-dark">Utah's Moving and Storage</p>
+            <p class="mt-2 font-body text-dark/70">240 Garden Park, Orem, UT 84057</p>
+            <p class="mt-1">
+              <a href="tel:+18019800223" class="font-body text-primary transition-colors hover:text-accent link-lift">(801) 980-0223</a>
+            </p>
+            <p class="mt-1">
+              <a href="mailto:info@utahsmovingandstorage.com" class="font-body text-primary transition-colors hover:text-accent link-lift">info@utahsmovingandstorage.com</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,182 @@
+---
+import ProtocolStacking from './ProtocolStacking.jsx';
+
+const cards = [
+  {
+    step: '01',
+    heading: 'Get Your Estimate',
+    description:
+      "Tell us about your move — where you're going, what you're bringing, and when. We'll walk through your space (virtually or in person) and give you a straightforward price. No hidden fees, no bait-and-switch.",
+    bullets: [
+      'Free virtual or on-site walkthrough',
+      'Transparent, itemized pricing',
+      'Lock in your date with a small deposit',
+    ],
+    theme: 'light',
+  },
+  {
+    step: '02',
+    heading: 'Meet Your Crew',
+    description:
+      "We assign your dedicated team — the same people who'll handle every phase of your move. They'll arrive in a clean, branded truck with all the equipment, padding, and materials needed. No strangers, no day-laborers, no surprises.",
+    bullets: [
+      'Background-checked, trained employees',
+      'Same crew from pack to unpack',
+      'Fully equipped — no extra charges for materials',
+    ],
+    theme: 'dark',
+  },
+  {
+    step: '03',
+    heading: 'Move Day & Beyond',
+    description:
+      "Your crew handles disassembly, wrapping, loading, transport, unloading, and reassembly. After the last box is placed, we do a walkthrough together. If something's not right, we fix it — period.",
+    bullets: [
+      'Furniture disassembled and reassembled',
+      'Post-move walkthrough with your crew leader',
+      'Follow-up check-in within 48 hours',
+    ],
+    theme: 'light',
+  },
+];
+---
+
+<section id="process" class="relative" aria-label="Our process">
+
+  {cards.map((card, i) => (
+    <div
+      class:list={[
+        'protocol-card relative flex min-h-[80vh] items-center overflow-hidden px-6 py-20 md:min-h-screen md:px-20',
+        card.theme === 'dark' ? 'bg-primary text-white' : 'bg-background text-dark',
+      ]}
+    >
+      {/* SVG background animations */}
+      {i === 0 && (
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <svg class="protocol-rotate h-[70vh] w-[70vh] opacity-100" viewBox="0 0 400 400" fill="none">
+            <circle cx="200" cy="200" r="60" stroke-width="0.5" class="stroke-dark/5" />
+            <circle cx="200" cy="200" r="110" stroke-width="0.5" class="stroke-accent/10" />
+            <circle cx="200" cy="200" r="160" stroke-width="0.5" class="stroke-dark/5" />
+            <circle cx="200" cy="200" r="195" stroke-width="0.3" class="stroke-accent/5" />
+          </svg>
+        </div>
+      )}
+
+      {i === 1 && (
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <svg class="h-[60vh] w-full max-w-[800px] opacity-100" viewBox="0 0 800 400" fill="none">
+            {/* Dot grid */}
+            {Array.from({ length: 11 }).map((_, row) =>
+              Array.from({ length: 21 }).map((_, col) => (
+                <circle
+                  cx={40 * col}
+                  cy={40 * row}
+                  r="1.5"
+                  class="fill-white/[0.06]"
+                />
+              ))
+            )}
+            <line
+              x1="0" y1="0" x2="0" y2="400"
+              stroke-width="1"
+              class="protocol-scan stroke-white/10"
+            />
+          </svg>
+        </div>
+      )}
+
+      {i === 2 && (
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <svg class="h-[30vh] w-full max-w-[900px] opacity-100" viewBox="0 0 900 200" fill="none" preserveAspectRatio="none">
+            <path
+              d="M0,100 L60,100 L80,100 L100,30 L120,170 L140,60 L160,140 L180,80 L200,100 L260,100 L280,100 L300,30 L320,170 L340,60 L360,140 L380,80 L400,100 L460,100 L480,100 L500,30 L520,170 L540,60 L560,140 L580,80 L600,100 L660,100 L680,100 L700,30 L720,170 L740,60 L760,140 L780,80 L800,100 L900,100"
+              stroke-width="1.5"
+              fill="none"
+              class="protocol-wave stroke-accent/10"
+            />
+          </svg>
+        </div>
+      )}
+
+      {/* Card content */}
+      <div class="relative z-10 max-w-2xl">
+        <p class="font-data text-sm uppercase tracking-widest text-accent">
+          {card.step}
+        </p>
+
+        <h3 class="mt-4 font-heading text-3xl font-bold md:text-5xl">
+          {card.heading}
+        </h3>
+
+        <p
+          class:list={[
+            'mt-6 font-body text-lg leading-relaxed',
+            card.theme === 'dark' ? 'text-white/70' : 'text-dark/70',
+          ]}
+        >
+          {card.description}
+        </p>
+
+        <ul class="mt-8 space-y-3">
+          {card.bullets.map((bullet) => (
+            <li class="flex items-start gap-3">
+              <svg
+                class="mt-1 h-5 w-5 flex-shrink-0 text-accent"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span
+                class:list={[
+                  'font-body text-base',
+                  card.theme === 'dark' ? 'text-white/80' : 'text-dark/80',
+                ]}
+              >
+                {bullet}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  ))}
+
+  <ProtocolStacking client:visible />
+</section>
+
+<style>
+  @keyframes protocol-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes protocol-scan {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(800px); }
+  }
+
+  @keyframes protocol-wave {
+    0% { stroke-dashoffset: 2000; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  .protocol-rotate {
+    animation: protocol-rotate 30s linear infinite;
+  }
+
+  .protocol-scan {
+    animation: protocol-scan 4s linear infinite;
+  }
+
+  .protocol-wave {
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+    animation: protocol-wave 4s linear infinite;
+  }
+</style>

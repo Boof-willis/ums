@@ -1,0 +1,60 @@
+{
+  "services": [
+    {
+      "slug": "residential-moving",
+      "name": "Local Residential Moving",
+      "shortName": "Residential Moving",
+      "description": "Full-service local moves for homes and apartments across Utah. One dedicated crew handles everything from your first box to your last piece of furniture.",
+      "icon": "home"
+    },
+    {
+      "slug": "long-distance-moving",
+      "name": "Long-Distance Moving",
+      "shortName": "Long-Distance",
+      "description": "Cross-country moves of 400+ miles with a single dedicated crew — no cargo transfers, no third-party handoffs. Your belongings ride with us from start to finish.",
+      "icon": "truck"
+    },
+    {
+      "slug": "commercial-moving",
+      "name": "Commercial & Office Moving",
+      "shortName": "Commercial Moving",
+      "description": "Minimize downtime with an organized office relocation. We handle IT equipment, cubicles, file systems, and everything in between.",
+      "icon": "building"
+    },
+    {
+      "slug": "packing-services",
+      "name": "Professional Packing Services",
+      "shortName": "Packing Services",
+      "description": "Our trained packers wrap, box, and protect every item — from kitchen china to flat-screen TVs. We bring all materials; you bring the coffee.",
+      "icon": "box"
+    },
+    {
+      "slug": "labor-only",
+      "name": "Labor-Only Moving Help",
+      "shortName": "Labor Only",
+      "description": "Have your own truck or pod? Hire our trained crew for loading, unloading, or both. Same professional team, your timeline.",
+      "icon": "users"
+    },
+    {
+      "slug": "single-item-moves",
+      "name": "Single-Item & Specialty Moves",
+      "shortName": "Single-Item Moves",
+      "description": "Need a piano, gun safe, or antique armoire moved? We handle oversized and specialty items with the care they deserve.",
+      "icon": "star"
+    },
+    {
+      "slug": "furniture-assembly",
+      "name": "Furniture Disassembly & Reassembly",
+      "shortName": "Furniture Assembly",
+      "description": "Bed frames, desks, shelving units — we break them down for transport and put them back together at your new place.",
+      "icon": "wrench"
+    },
+    {
+      "slug": "delivery-services",
+      "name": "Delivery Services",
+      "shortName": "Delivery",
+      "description": "Purchased something heavy? We'll pick it up and deliver it to your home or office — no full move required.",
+      "icon": "package"
+    }
+  ]
+}

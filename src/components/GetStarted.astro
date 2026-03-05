@@ -1,0 +1,266 @@
+---
+import ContactForm from './ContactForm.jsx';
+import WhatHappensNext from './WhatHappensNext.astro';
+---
+
+<section id="get-started" class="bg-background py-20 md:py-28" aria-label="Get your free estimate">
+  <div class="mx-auto max-w-6xl px-6">
+
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-5">
+
+      {/* Left column — Form (3/5) */}
+      <div class="md:col-span-3">
+        <div
+          id="estimate-form-card"
+          class="rounded-card border border-dark/5 bg-white p-8 shadow-lg shadow-dark/5 md:p-12"
+        >
+          <h2 class="font-heading text-2xl font-bold text-dark md:text-3xl">
+            Get Your Free Estimate
+          </h2>
+          <p class="mt-2 font-body text-dark/60">
+            Tell us about your move and we'll get back to you within 30 minutes.
+          </p>
+
+          {/* Step indicators */}
+          <div class="mt-8 flex items-center gap-6">
+            <div class="flex items-center gap-2" data-step-indicator="1">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-accent font-data text-xs font-bold text-white">
+                1
+              </span>
+              <span class="font-data text-xs uppercase tracking-widest text-dark/70">Your Move</span>
+            </div>
+            <div class="flex items-center gap-2" data-step-indicator="2">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-dark/10 font-data text-xs font-bold text-dark/30">
+                2
+              </span>
+              <span class="font-data text-xs uppercase tracking-widest text-dark/30">Your Info</span>
+            </div>
+            <div class="flex items-center gap-2" data-step-indicator="3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-dark/10 font-data text-xs font-bold text-dark/30">
+                3
+              </span>
+              <span class="font-data text-xs uppercase tracking-widest text-dark/30">Confirm</span>
+            </div>
+          </div>
+
+          {/* Form */}
+          <form id="estimate-form" class="mt-8" action="#" method="POST" novalidate>
+
+            {/* Step 1 — Your Move */}
+            <div data-form-step="1" class="space-y-5">
+              <div>
+                <label for="service-type" class="block font-body text-sm font-medium text-dark">
+                  Service Type
+                </label>
+                <select
+                  id="service-type"
+                  name="service_type"
+                  required
+                  class="mt-1 w-full min-h-[48px] rounded-xl border border-dark/10 bg-background px-4 py-3 font-body text-dark focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                >
+                  <option value="">Select a service…</option>
+                  <option value="local-residential">Local Residential</option>
+                  <option value="long-distance">Long-Distance</option>
+                  <option value="commercial-office">Commercial / Office</option>
+                  <option value="packing-only">Packing Only</option>
+                  <option value="labor-only">Labor Only</option>
+                  <option value="single-item-specialty">Single Item / Specialty</option>
+                  <option value="delivery">Delivery</option>
+                  <option value="not-sure">Not Sure Yet</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="move-date" class="block font-body text-sm font-medium text-dark">
+                  Move Date
+                </label>
+                <input
+                  type="date"
+                  id="move-date"
+                  name="move_date"
+                  class="mt-1 w-full min-h-[48px] rounded-xl border border-dark/10 bg-background px-4 py-3 font-body text-dark focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                />
+              </div>
+
+              <button
+                type="button"
+                data-next-step
+                class="btn-primary mt-4 w-full"
+              >
+                <span class="btn-primary-bg"></span>
+                <span class="btn-primary-label">Next</span>
+              </button>
+            </div>
+
+            {/* Step 2 — Your Info */}
+            <div data-form-step="2" class="hidden space-y-5">
+              <div>
+                <label for="full-name" class="block font-body text-sm font-medium text-dark">
+                  Name
+                </label>
+                <input
+                  type="text"
+                  id="full-name"
+                  name="name"
+                  autocomplete="name"
+                  required
+                  placeholder="Your full name"
+                  class="mt-1 w-full min-h-[48px] rounded-xl border border-dark/10 bg-background px-4 py-3 font-body text-dark placeholder:text-dark/30 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                />
+              </div>
+
+              <div>
+                <label for="phone" class="block font-body text-sm font-medium text-dark">
+                  Phone
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  required
+                  placeholder="(801) 555-0000"
+                  class="mt-1 w-full min-h-[48px] rounded-xl border border-dark/10 bg-background px-4 py-3 font-body text-dark placeholder:text-dark/30 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                />
+              </div>
+
+              <div class="flex gap-3 pt-2">
+                <button
+                  type="button"
+                  data-prev-step
+                  class="btn-secondary flex-1"
+                >
+                  <span class="relative z-10 font-semibold tracking-wide">Back</span>
+                </button>
+                <button
+                  type="button"
+                  data-next-step
+                  class="btn-primary flex-1"
+                >
+                  <span class="btn-primary-bg"></span>
+                  <span class="btn-primary-label">Next</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Step 3 — Confirm */}
+            <div data-form-step="3" class="hidden space-y-5">
+              <div>
+                <label for="email" class="block font-body text-sm font-medium text-dark">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  required
+                  placeholder="you@example.com"
+                  class="mt-1 w-full min-h-[48px] rounded-xl border border-dark/10 bg-background px-4 py-3 font-body text-dark placeholder:text-dark/30 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                />
+              </div>
+
+              <div>
+                <label for="packing-needed" class="block font-body text-sm font-medium text-dark">
+                  Packing Needed?
+                </label>
+                <select
+                  id="packing-needed"
+                  name="packing_needed"
+                  class="mt-1 w-full min-h-[48px] rounded-xl border border-dark/10 bg-background px-4 py-3 font-body text-dark focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                >
+                  <option value="">Select…</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                  <option value="not-sure">Not Sure</option>
+                </select>
+              </div>
+
+              <div class="flex gap-3 pt-2">
+                <button
+                  type="button"
+                  data-prev-step
+                  class="btn-secondary flex-1"
+                >
+                  <span class="relative z-10 font-semibold tracking-wide">Back</span>
+                </button>
+                <button
+                  type="submit"
+                  class="btn-primary flex-1"
+                >
+                  <span class="btn-primary-bg"></span>
+                  <span class="btn-primary-label">Get Your Free Estimate</span>
+                </button>
+              </div>
+
+              {/* Star rating badge */}
+              <p class="pt-2 text-center font-data text-xs text-dark/40">
+                ★★★★★ Rated 5.0 on Google
+              </p>
+            </div>
+
+          </form>
+
+          {/* Micro-testimonial */}
+          <div class="mt-8 border-l-2 border-accent pl-5">
+            <p class="font-body text-sm italic text-dark/60">
+              "Joshua and Danny provided hands down the best service I've ever received from a moving company. They were fast, professional, even disassembled and reassembled my bed. 10/10"
+            </p>
+            <p class="mt-2 font-data text-xs uppercase tracking-widest text-dark/40">
+              Jonathan E.
+            </p>
+          </div>
+
+        </div>
+
+        <ContactForm client:visible formId="estimate-form" />
+      </div>
+
+      {/* Right column — What Happens Next + trust (2/5) */}
+      <div class="md:col-span-2">
+        <WhatHappensNext />
+
+        {/* Trust signals */}
+        <div class="mt-10 space-y-4">
+          <div class="flex items-center gap-3">
+            <svg class="h-5 w-5 flex-shrink-0 text-secondary" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
+            </svg>
+            <span class="font-data text-xs text-dark/50">Licensed & Insured — Lic #11735591-0160</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg class="h-5 w-5 flex-shrink-0 text-secondary" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+            <span class="font-data text-xs text-dark/50">All employees background-checked & drug tested</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg class="h-5 w-5 flex-shrink-0 text-secondary" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <span class="font-data text-xs text-dark/50">Family owned & operated — Orem, Utah</span>
+          </div>
+        </div>
+
+        {/* Phone fallback */}
+        <div class="mt-10 rounded-xl border border-dark/5 bg-white p-5">
+          <p class="font-body text-sm text-dark/60">
+            Prefer to talk to a person?
+          </p>
+          <a
+            href="tel:+18019800223"
+            class="mt-2 inline-block font-heading text-lg font-bold text-primary transition-colors hover:text-accent link-lift"
+          >
+            (801) 980-0223
+          </a>
+          <p class="mt-1 font-data text-xs text-dark/40">
+            We answer the phone — no bots, no phone trees.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import PhilosophyReveal from './PhilosophyReveal.jsx';
+
+const payoff = "We focus on the people inside the boxes.";
+const words = payoff.split(" ");
+---
+
+<section id="philosophy" class="relative overflow-hidden bg-primary py-24 md:py-40">
+
+  <!-- Background texture image -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-[0.12]"
+    style="background: url('/images/philosophy-texture.jpg') center/cover no-repeat; background-attachment: fixed;"
+    aria-hidden="true"
+  ></div>
+  <!-- Radial gradient for depth -->
+  <div
+    class="pointer-events-none absolute -right-1/4 -top-1/4 h-[140%] w-[80%]"
+    style="background: radial-gradient(ellipse at 60% 30%, rgba(58,125,126,0.10) 0%, transparent 70%);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-4xl px-6">
+
+    <!-- Statement 1 — the foil -->
+    <p class="font-body text-lg text-white/50 md:text-xl">
+      Most moving companies focus on speed. Get in, get out, move on to the next job.
+    </p>
+
+    <!-- Statement 2 — the payoff (word-wrapped for animation) -->
+    <p class="mt-6 font-heading text-3xl italic leading-tight text-white md:text-5xl lg:text-6xl">
+      {words.map((word) => (
+        word === "people"
+          ? <span class="philosophy-word text-accent">{word} </span>
+          : <span class="philosophy-word">{word} </span>
+      ))}
+    </p>
+
+    <!-- Expansion paragraph -->
+    <p class="mt-8 max-w-2xl font-body text-base leading-relaxed text-white/60 md:text-lg">
+      Derek started Utah's Moving and Storage in college with one truck and a simple idea: treat every family's belongings like they're your own. Ten years and 1,800 moves later, that idea hasn't changed. We don't use temp staffing agencies. We don't transfer your cargo to third-party trucks. We don't disappear after the invoice clears. Your crew knows your name, your new address, and which box has the coffee maker.
+    </p>
+
+    <!-- CTA -->
+    <div class="mt-12">
+      <a
+        href="/about/"
+        class="font-body text-accent transition-colors hover:text-accent/80 link-lift"
+      >
+        See what this looks like in action →
+      </a>
+    </div>
+
+  </div>
+
+  <PhilosophyReveal client:visible />
+</section>

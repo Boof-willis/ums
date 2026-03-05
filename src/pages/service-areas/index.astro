@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import citiesData from '../../data/cities.json';
+import servicesData from '../../data/services.json';
+
+const priorityCities = citiesData.priorityCities;
+const allCities = citiesData.allCities;
+const priorityCityNames = priorityCities.map((c) => c.name);
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://utahsmovingandstorage.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Service Areas" },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Service Areas | Movers Across Utah | Utah's Moving and Storage"
+  description="Professional moving services across Utah's Wasatch Front. Serving Orem, Provo, Lehi, Salt Lake City, and 30+ cities statewide."
+  schema={schema}
+>
+
+  <!-- Page Header -->
+  <section class="bg-background pt-32 pb-12">
+    <div class="mx-auto max-w-6xl px-6">
+      <Breadcrumb items={[
+        { label: "Home", href: "/" },
+        { label: "Service Areas" },
+      ]} />
+      <span class="section-label">Where We Work</span>
+      <h1 class="section-heading mt-4">Moving Services Across Utah</h1>
+      <p class="mt-6 max-w-2xl font-body text-base leading-relaxed text-dark/70 md:text-lg">
+        From our headquarters in Orem, we dispatch trained permanent crews across the entire Wasatch Front and beyond. Every city on our map gets the same standard — background-checked movers, clean branded trucks, and transparent pricing with no surprises.
+      </p>
+    </div>
+  </section>
+
+  <!-- Priority Cities Grid -->
+  <section class="bg-background pb-8" aria-label="Priority service areas">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="section-heading text-2xl md:text-3xl">Our Core Service Areas</h2>
+      <p class="mt-3 font-body text-dark/60">
+        These are the communities we know best — the neighborhoods, the tricky driveways, the buildings that need elevator reservations.
+      </p>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {priorityCities.map((city) => (
+          <a
+            href={`/service-areas/${city.slug}/`}
+            class="group block rounded-card border border-dark/5 bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-lg"
+          >
+            <div class="mb-3 flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-secondary/10">
+                <svg class="h-5 w-5 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-dark">{city.name}, {city.state}</h3>
+            </div>
+            <p class="font-body text-sm leading-relaxed text-dark/60 line-clamp-3">{city.description}</p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {city.neighborhoods.slice(0, 3).map((n) => (
+                <span class="rounded-full bg-background px-3 py-1 font-data text-[0.65rem] uppercase tracking-widest text-dark/40">
+                  {n}
+                </span>
+              ))}
+            </div>
+            <span class="mt-5 inline-flex items-center gap-1 font-body text-sm font-medium text-accent transition-transform duration-300 ease-magnetic group-hover:translate-x-1">
+              View area details
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- All Cities -->
+  <section class="bg-background py-16 md:py-20" aria-label="All service cities">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="section-heading text-2xl md:text-3xl">All Cities We Serve</h2>
+      <p class="mt-3 max-w-2xl font-body text-dark/60">
+        Homeowners, renters, and business owners across these communities count on us for careful, on-time moves. If your city is on this list, we've already been there — probably this week.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        {allCities.map((city) => {
+          const isPriority = priorityCityNames.includes(city);
+          return isPriority ? (
+            <a
+              href={`/service-areas/${city.toLowerCase().replace(/\s+/g, '-')}/`}
+              class="inline-flex items-center rounded-full bg-accent px-5 py-2.5 font-data text-xs font-medium uppercase tracking-widest text-white transition-transform duration-300 ease-magnetic hover:scale-[1.03]"
+            >
+              {city}
+            </a>
+          ) : (
+            <span class="inline-flex items-center rounded-full border border-dark/10 px-5 py-2.5 font-data text-xs uppercase tracking-widest text-dark/50">
+              {city}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Long-Distance Coverage -->
+  <section class="bg-white py-16 md:py-20" aria-label="Nationwide coverage">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="rounded-card-lg border border-dark/5 bg-background p-10 md:p-14">
+        <div class="flex flex-col gap-8 md:flex-row md:items-center">
+          <div class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full bg-primary/10">
+            <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-1.5l-1.5-3h-6.75M6 14.25h6.75" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-heading text-2xl font-bold text-dark md:text-3xl">Nationwide Long-Distance Moving</h3>
+            <p class="mt-3 font-body leading-relaxed text-dark/70">
+              Moving 400+ miles to or from Utah? We handle it with a single dedicated crew — the same team that loads your home in Orem drives the entire way to your new city. No warehouse transfers, no third-party carriers, no handoffs. Popular routes include Utah to California, Colorado, Arizona, Idaho, and Nevada, but we serve all 48 contiguous states.
+            </p>
+            <a href="/services/long-distance-moving/" class="mt-4 inline-flex items-center gap-1 font-body text-sm font-medium text-accent link-lift">
+              Learn about long-distance moves
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="bg-primary py-20 md:py-28" aria-label="Get started">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <span class="font-data text-xs uppercase tracking-[0.2em] text-accent">Serving Your Neighborhood</span>
+      <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-white md:text-5xl">
+        Ready to Move?
+      </h2>
+      <p class="mt-6 font-body text-base leading-relaxed text-white/70 md:text-lg">
+        Tell us where you're moving from and to, and we'll put together a transparent estimate. Same professional crews, same careful handling — no matter which Utah city you call home.
+      </p>
+      <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+        <a class="btn-primary" href="/contact/">
+          <span class="btn-primary-bg"></span>
+          <span class="btn-primary-label">Get Your Free Estimate</span>
+        </a>
+        <a
+          href="tel:+18019800223"
+          class="inline-flex items-center gap-2 rounded-full border-2 border-white/20 px-8 py-4 font-body font-semibold text-white transition-all duration-300 ease-magnetic hover:scale-[1.03] hover:border-white/40"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+          (801) 980-0223
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
